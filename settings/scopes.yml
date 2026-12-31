@@ -1,5 +1,19 @@
-# 未初始化时禁止岗位写入。
+# 由 dsh 网关生成：每个岗位只能改自己的目录（目录说明见 README.md）。
+# 逗号分隔的 glob：** 跨目录，* 单层。判定顺序 deny > readonly > roles。
+
 roles:
+  product: design/product/**
+  design: design/ui/**
+  web: app/web/**
+  api: app/api/**
+  ue: app/ue/project, app/ue/deliveries/**
+  ue-art: app/ue/project, app/ue/deliveries/**
+  approver:
+
 users:
+  Lafinger: product, design, web, api, ue, ue-art
+
+bypass: lafinger-agent
+
 readonly: materials/**, analysis/**, settings/**, docs/**, README.md
 deny: .github/**, .gitmodules

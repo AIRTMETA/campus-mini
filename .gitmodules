@@ -1,0 +1,3 @@
+[submodule "ue"]
+	path = app/ue/project
+	url = https://github.com/AIRTMETA/campus-mini-ue.git
