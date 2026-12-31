@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>青岚院区 · 导览台</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f8;color:#173349;font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+header{background:#fff;border-bottom:1px solid #e2e9eb}
+.bar,main{width:min(824px,90%);margin:auto}
+.bar,.title,.brand,.live,.reset,.state,.meta{display:flex;align-items:center}
+.bar,.title,.meta{justify-content:space-between}
+.bar{height:76px}.brand{font-weight:700;font-size:20px;letter-spacing:.04em;gap:12px}
+.brand span{font-size:14px;color:#607487;font-weight:500;border-left:1px solid #cddade;padding-left:14px}
+.live{gap:8px;font-size:14px;font-weight:600;color:#a05a18}.live:before{content:"";width:8px;height:8px;background:currentColor;border-radius:50%}
+.live.ok{color:#05755f}
+main{padding:44px 0 28px}.title{gap:12px;margin-bottom:26px}
+h1,h2,p{margin:0}h1{font-size:32px;letter-spacing:.03em;line-height:1.45}
+.title p{font-size:15px;color:#5a7081;margin-top:7px}button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default}button:focus-visible{outline:3px solid #206dea;outline-offset:4px}
+.reset{flex:none;gap:7px;background:white;font-weight:600;border:1px solid #ced9df;border-radius:10px;padding:9px 16px}
+.reset:enabled:hover{border-color:#7ba2a3}.reset:disabled{color:#8797a0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.place{position:relative;text-align:left;display:flex;flex-direction:column;overflow:hidden;padding:0;background:#fff;border:2px solid transparent;border-radius:18px;box-shadow:0 2px 8px #193c5310;--ink:#047669;--sky:#ddf3ee;--glass:#65bcb4}
+.place.b{--ink:#3559ab;--sky:#e6eefa;--glass:#82a8ef}
+.art{background:var(--sky);width:100%;height:180px;display:grid;place-items:end center;color:var(--ink)}
+.art svg{height:100%;width:100%}.place .code{position:absolute;top:14px;left:18px;color:var(--ink);font-size:24px;font-weight:750}
+.place[aria-pressed=true],.place:enabled:hover{border-color:var(--ink)}
+.place[data-busy=true]{border-color:var(--ink);border-style:dashed}
+.caption{display:flex;align-items:center;justify-content:space-between;width:100%;padding:20px 22px}
+.place strong{font-size:22px}.badge{font-size:14px;color:var(--ink);font-weight:600}
+.place:disabled:not([data-busy=true]){filter:saturate(.42)}
+.state{margin-top:22px;min-height:142px;background:#fff;border:1px solid #e1eaed;border-radius:16px;padding:24px 28px;gap:20px}
+.state h2{font-size:21px;margin-bottom:5px}.state p{font-size:16px;color:#4e6679}
+.pin{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:16px;background:#ecf5f6;color:#077a70}
+.state[data-building=B] .pin{background:#eff3ff;color:#3057b4}
+.meta{margin-top:22px;color:#617783;font-size:13px;letter-spacing:.04em}
+@media(max-width:680px){
+ .brand span{display:none}.brand{font-size:18px;gap:8px}.bar{height:62px}
+ main{padding-top:23px}.title{margin-bottom:18px}.title p{font-size:13px}h1{font-size:25px}
+ .reset{font-size:14px;padding:8px 12px}.grid{grid-template-columns:1fr;gap:14px}
+ .place{flex-direction:row;align-items:center}.art{height:107px;width:42%}.place .code{font-size:16px;top:4px;left:9px}
+ .caption{width:58%;padding:10px 0 10px 18px;align-items:flex-start;flex-direction:column}.place strong{font-size:19px}
+ .state{padding:17px;align-items:flex-start;margin-top:16px;gap:14px}.state h2{font-size:18px}.state p{font-size:15px}
+ .pin{border-radius:12px;width:36px;height:36px}.pin svg{width:21px}.meta{font-size:12px}
+}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#067b71"/><path d="M8 24V13l6-3v14m4 0V7l9 4v13" stroke="#fff" stroke-width="2.2" stroke-linejoin="round" fill="none"/><path d="M8 27h20" stroke="#9fe8cf" stroke-width="2"/></svg>
+青岚院区 <span>数字导览台</span></div><div id="live" class="live" role="status">正在连接</div>
+</div></header>
+<main>
+<div class="title"><div><h1>选择楼栋</h1><p>切换现场镜头，在三维窗口点击橙色圆点查看介绍。</p></div>
+<button class="reset" id="reset" disabled><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4v6h6M4.5 10a8 8 0 1 1 .6 6"/></svg>重置</button></div>
+<div class="grid">
+<button class="place a" id="A" aria-pressed="false" disabled>
+<span class="code">A</span>
+<span class="art">
+<svg viewBox="0 0 390 180" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+<circle cx="193" cy="146" r="133" fill="white" opacity=".35"/>
+<path d="M40 56h39a14 14 0 0 0-25-6A10 10 0 0 0 40 56M281 36h51a17 17 0 0 0-30-6 16 16 0 0 0-21 6" fill="white" opacity=".7"/>
+<ellipse cx="195" cy="150" rx="160" ry="14" fill="currentColor" opacity=".09"/>
+<g transform="translate(108.5 70)">
+<path d="M0 0l37 -14h177L177 0Z" fill="white"/>
+<path d="M177 0l37 -14v80l-37 14" fill="currentColor"/>
+<path fill="var(--glass)" d="M0 0h177v80H0z"/>
+<rect y="0" width="177" height="5" fill="white"/><path d="M177 0l37 -14v5l-37 14" fill="#fff" opacity=".78"/><path d="M9 14h161" stroke="currentColor" stroke-width="11" stroke-dasharray="14 7"/>
+<rect y="24" width="177" height="5" fill="white"/><path d="M177 24l37 -14v5l-37 14" fill="#fff" opacity=".78"/><path d="M9 38h161" stroke="currentColor" stroke-width="11" stroke-dasharray="14 7"/>
+<rect y="48" width="177" height="5" fill="white"/><path d="M177 48l37 -14v5l-37 14" fill="#fff" opacity=".78"/><path d="M9 62h161" stroke="currentColor" stroke-width="11" stroke-dasharray="14 7"/>
+<path d="M68.5 80v-22h40v22" fill="currentColor"/>
+<rect x="56.5" y="56" width="64" height="6" rx="1" fill="white"/>
+</g>
+<g fill="#399984"><ellipse cx="82" cy="119" rx="15" ry="25"/><ellipse cx="59" cy="133" rx="11" ry="16"/><ellipse cx="329" cy="120" rx="16" ry="28"/></g>
+<path d="M82 117v34m-23-19v21m270-37v34" stroke="#235d55" stroke-width="3" stroke-linecap="round"/>
+</svg></span>
+<span class="caption"><strong>门诊楼</strong><span class="badge">切换镜头 →</span></span></button>
+
+<button class="place b" id="B" aria-pressed="false" disabled>
+<span class="code">B</span>
+<span class="art">
+<svg viewBox="0 0 390 180" aria-hidden="true" preserveAspectRatio="xMidYMax meet">
+<circle cx="193" cy="146" r="133" fill="white" opacity=".35"/>
+<path d="M40 56h39a14 14 0 0 0-25-6A10 10 0 0 0 40 56M281 36h51a17 17 0 0 0-30-6 16 16 0 0 0-21 6" fill="white" opacity=".7"/>
+<ellipse cx="195" cy="150" rx="160" ry="14" fill="currentColor" opacity=".09"/>
+<g transform="translate(135 36)">
+<path d="M0 0l37 -14h124L124 0Z" fill="white"/>
+<path d="M124 0l37 -14v114l-37 14" fill="currentColor"/>
+<path fill="var(--glass)" d="M0 0h124v114H0z"/>
+<rect y="0" width="124" height="5" fill="white"/><path d="M124 0l37 -14v5l-37 14" fill="#fff" opacity=".78"/><path d="M9 11h108" stroke="currentColor" stroke-width="7" stroke-dasharray="14 7"/>
+<rect y="18" width="124" height="5" fill="white"/><path d="M124 18l37 -14v5l-37 14" fill="#fff" opacity=".78"/><path d="M9 29h108" stroke="currentColor" stroke-width="7" stroke-dasharray="14 7"/>
+<rect y="36" width="124" height="5" fill="white"/><path d="M124 36l37 -14v5l-37 14" fill="#fff" opacity=".78"/><path d="M9 47h108" stroke="currentColor" stroke-width="7" stroke-dasharray="14 7"/>
+<rect y="54" width="124" height="5" fill="white"/><path d="M124 54l37 -14v5l-37 14" fill="#fff" opacity=".78"/><path d="M9 65h108" stroke="currentColor" stroke-width="7" stroke-dasharray="14 7"/>
+<rect y="72" width="124" height="5" fill="white"/><path d="M124 72l37 -14v5l-37 14" fill="#fff" opacity=".78"/><path d="M9 83h108" stroke="currentColor" stroke-width="7" stroke-dasharray="14 7"/>
+<rect y="90" width="124" height="5" fill="white"/><path d="M124 90l37 -14v5l-37 14" fill="#fff" opacity=".78"/><path d="M9 101h108" stroke="currentColor" stroke-width="7" stroke-dasharray="14 7"/>
+<path d="M42 114v-22h40v22" fill="currentColor"/>
+<rect x="30" y="90" width="64" height="6" rx="1" fill="white"/>
+<path d="M20 -4l17 -7h90l-12 7Z" fill="#66b497"/><g fill="#368f7d"><circle cx="98" cy="-14" r="6"/><circle cx="110" cy="-12" r="5"/></g></g>
+<g fill="#399984"><ellipse cx="82" cy="119" rx="15" ry="25"/><ellipse cx="59" cy="133" rx="11" ry="16"/><ellipse cx="329" cy="120" rx="16" ry="28"/></g>
+<path d="M82 117v34m-23-19v21m270-37v34" stroke="#235d55" stroke-width="3" stroke-linecap="round"/>
+</svg></span>
+<span class="caption"><strong>住院楼</strong><span class="badge">切换镜头 →</span></span></button>
+</div>
+<section class="state" aria-live="polite" aria-atomic="true">
+<div class="pin"><svg width="28" height="28" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><path d="M12 22C8 18 4 14 4 9a8 8 0 1 1 16 0c0 5-4 9-8 13Z"/><circle cx="12" cy="9" r="3"/></svg></div>
+<div><h2 id="heading">连接导览服务</h2><p id="detail">正在等待三维窗口。</p></div>
+</section>
+<div class="meta"><span>青岚院区 · 本机演示</span><span>2 栋楼 / 2 个点位</span></div>
+</main>
+<script>
+const byId = id => document.getElementById(id)
+const live = byId('live'), heading = byId('heading'), detail = byId('detail')
+const floors = {
+  A: ['门诊楼','gate','门诊入口','从这里进入一层门诊大厅，可前往服务台。'],
+  B: ['住院楼','garden','屋顶花园','这里可以俯瞰院区，供访客短暂停留。']
+}
+let id = crypto.randomUUID()
+let state = {}, queued = null, connected = false, lastPaint
+function paint(s) {
+  const signature = JSON.stringify([s.online, s.view, s.arrived, s.point, s.offline])
+  if (signature === lastPaint) return
+  lastPaint = signature
+  const ready = s.online && s.arrived
+  live.textContent = s.online ? '已连接' : s.offline ? '连接中断' : '等待三维窗口'
+  live.classList.toggle('ok', !!s.online)
+  byId('reset').disabled = !ready
+  for (const key of Object.keys(floors)) {
+    const el = byId(key)
+    const target = s.online && s.view === key
+    el.disabled = !ready
+    el.setAttribute('aria-pressed', String(!!(target && ready)))
+    el.dataset.busy = String(!!(target && !ready))
+    el.querySelector('.badge').textContent = target ? (ready ? '✓  已到位' : '镜头移动中') : ready ? '切换镜头 →' : s.online ? '请稍候' : '等待连接'
+  }
+  const f = floors[s.view]
+  let title, body
+  if (!s.online) {
+    title = s.offline ? '连接中断' : '等待三维窗口'
+    body = '请检查本机服务与 UE 窗口。恢复后将自动返回院区总览。'
+  } else if (!ready) {
+    title = f ? '正在前往' + f[0] : '正在返回总览'
+    body = '等待三维镜头到位…'
+  } else if (!f) {
+    title = '院区总览'
+    body = '当前可见门诊楼和住院楼，请选择要了解的楼栋。'
+  } else if (s.point === f[1]) {
+    title = f[0] + ' · ' + f[2]
+    body = f[3]
+  } else {
+    title = f[0] + '已到位'
+    body = '请在三维窗口点击「' + f[2] + '」的橙色圆点。'
+  }
+  heading.closest('section').dataset.building = s.view || ''
+  heading.textContent = title
+  detail.textContent = body
+}
+function select(view) {
+  if (!state.online || !state.arrived || queued) return
+  queued = view
+  paint({online:true,view,arrived:false})
+}
+for (const key of ['A','B']) byId(key).onclick = () => select(key)
+byId('reset').onclick = () => select('overview')
+async function poll() {
+  const next = queued
+  queued = null
+  try {
+    const response = await fetch('/web', {
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({id,revision:state.revision,select:next}),
+      signal:AbortSignal.timeout(1250)
+    })
+    if (!response.ok) throw Error('relay')
+    const data = await response.json()
+    if (!data.online || data.revision !== state.revision) queued = null
+    connected ||= data.online
+    state = {...data,offline:connected && !data.online}
+    if (!queued) paint(state)
+  } catch {
+    queued = null
+    if (state.online) id = crypto.randomUUID()
+    state = {offline:true}
+    paint(state)
+  } finally {
+    setTimeout(poll, queued ? 0 : 180)
+  }
+}
+poll()
+</script>
+</body>
+</html>
