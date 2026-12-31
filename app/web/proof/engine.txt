@@ -1,0 +1,22 @@
+[2026.12.31-08.26.05:467][  0]LogTemp: Display: Campus: view overview 743ad65a-fbce-45d0-94bf-b40c23204354
+[2026.12.31-08.26.05:584][  4]LogTemp: Display: Campus: confirmed overview 743ad65a-fbce-45d0-94bf-b40c23204354
+[2026.12.31-08.26.06:322][110]LogTemp: Display: Campus: view A 522520cc-dd3c-4850-9eda-9aa79ca089db
+[2026.12.31-08.26.06:484][163]LogTemp: Display: Campus: confirmed A 522520cc-dd3c-4850-9eda-9aa79ca089db
+[2026.12.31-08.26.07:773][570]LogTemp: Display: Campus: hit gate at 523.9 377.2 522520cc-dd3c-4850-9eda-9aa79ca089db
+[2026.12.31-08.26.08:269][773]LogTemp: Display: Campus: hit gate at 523.9 377.2 522520cc-dd3c-4850-9eda-9aa79ca089db
+[2026.12.31-08.26.09:232][113]LogTemp: Display: Campus: view B 0e968cfd-a5e5-4a76-8bb8-84a5ebb22dc5
+[2026.12.31-08.26.09:397][152]LogTemp: Display: Campus: confirmed B 0e968cfd-a5e5-4a76-8bb8-84a5ebb22dc5
+[2026.12.31-08.26.10:680][628]LogTemp: Display: Campus: hit garden at 466.4 241.3 0e968cfd-a5e5-4a76-8bb8-84a5ebb22dc5
+[2026.12.31-08.26.11:182][843]LogTemp: Display: Campus: hit garden at 466.4 241.3 0e968cfd-a5e5-4a76-8bb8-84a5ebb22dc5
+[2026.12.31-08.26.11:814][ 99]LogTemp: Display: Campus: view overview 5f7220af-1e61-49e6-83a8-f75ccffdbbb1
+[2026.12.31-08.26.11:977][162]LogTemp: Display: Campus: confirmed overview 5f7220af-1e61-49e6-83a8-f75ccffdbbb1
+[2026.12.31-08.26.12:784][452]LogTemp: Display: Campus: view overview 244a0128-35bd-410f-8bd1-73cd613305c5
+[2026.12.31-08.26.12:945][520]LogTemp: Display: Campus: confirmed overview 244a0128-35bd-410f-8bd1-73cd613305c5
+[2026.12.31-08.26.13:752][819]LogTemp: Display: Campus: view A 9185876a-509d-4d07-888b-a9182f0937e5
+[2026.12.31-08.26.13:914][877]LogTemp: Display: Campus: confirmed A 9185876a-509d-4d07-888b-a9182f0937e5
+[2026.12.31-08.26.15:202][325]LogTemp: Display: Campus: hit gate at 523.9 377.2 9185876a-509d-4d07-888b-a9182f0937e5
+[2026.12.31-08.26.15:702][513]LogTemp: Display: Campus: hit gate at 523.9 377.2 9185876a-509d-4d07-888b-a9182f0937e5
+[2026.12.31-08.26.16:731][879]LogTemp: Display: Campus: disconnected, returning to overview
+[2026.12.31-08.26.18:098][385]LogTemp: Display: Campus: view overview 54bce98f-13f9-4139-b45b-52094c89b285
+[2026.12.31-08.26.18:260][443]LogTemp: Display: Campus: confirmed overview 54bce98f-13f9-4139-b45b-52094c89b285
+[2026.12.31-08.26.20:918][320]LogTemp: Display: Campus: disconnected, returning to overview
